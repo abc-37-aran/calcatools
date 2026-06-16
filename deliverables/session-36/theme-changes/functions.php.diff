@@ -1,0 +1,71 @@
+--- /home/_backup/functions.php.pre-session36	2026-06-16 16:47:30.953884598 +0000
++++ /home/site/themes/toolexpert/functions.php	2026-06-16 16:57:14.528772967 +0000
+@@ -71,9 +71,13 @@
+ 	$hs_ver  = (string) @filemtime( CALCA_THEME_DIR . '/js/header-search.js' ) ?: CALCA_THEME_VERSION;
+ 	$ver     = $css_ver;
+ 
++	// Text fonts stay on Google (small, optimised latin subsets, display=swap).
++	// Material Symbols Outlined is NOT requested here — the full variable icon
++	// font is ~1.1 MB; we self-host a 248-glyph subset (~59 KB) instead. See the
++	// wp_head resource-hints block below for the @font-face + preload.
+ 	wp_enqueue_style(
+ 		'calca-fonts',
+-		'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap',
++		'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap',
+ 		[],
+ 		null
+ 	);
+@@ -114,6 +118,28 @@
+ }
+ add_action( 'wp_enqueue_scripts', 'calca_enqueue_assets' );
+ 
++/* ============================================================
++ * 2a. Load the Google Fonts stylesheet (Inter / Plus Jakarta)
++ *     without blocking first paint. The fonts themselves use
++ *     display=swap, so text renders immediately in a fallback
++ *     and upgrades when the webfont arrives.
++ * ============================================================ */
++add_filter( 'style_loader_tag', function( $tag, $handle ) {
++	if ( 'calca-fonts' !== $handle ) { return $tag; }
++	$orig  = $tag;
++	$async = preg_replace(
++		'/\bmedia=([\'"])all\1/',
++		'media=$1print$1 onload="this.media=\'all\';this.onload=null"',
++		$tag,
++		1,
++		$n
++	);
++	if ( ! $n ) {
++		$async = preg_replace( '#\s*/?>\s*$#', ' media="print" onload="this.media=\'all\';this.onload=null" />', $tag, 1 );
++	}
++	return $async . '<noscript>' . $orig . '</noscript>';
++}, 10, 2 );
++
+ /**
+  * Whether the current request renders a calculator and therefore needs the
+  * calculator runtime. Tool singulars always do; other singulars only when they
+@@ -225,12 +251,22 @@
+ 
+ 
+ /* ============================================================
+- * 3. Resource hints — preconnect to Google Fonts so the
+- *    compiled CSS arrives without unstyled flicker
++ * 3. Resource hints + self-hosted Material Symbols icon font.
++ *    - preconnect to Google Fonts (Inter / Plus Jakarta only now)
++ *    - preload + @font-face for the 59 KB Material Symbols subset
++ *      (replaces the 1.1 MB full variable icon font). The base
++ *      .material-symbols-outlined rendering rule is supplied here
++ *      because it previously came from Google's icon CSS.
+  * ============================================================ */
+ add_action( 'wp_head', function() {
+ 	echo "\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n";
+ 	echo "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n";
++
++	$ms_path = CALCA_THEME_DIR . '/assets/fonts/material-symbols-subset.woff2';
++	$ms_ver  = (string) ( @filemtime( $ms_path ) ?: '1' );
++	$ms_url  = esc_url( CALCA_THEME_URL . '/assets/fonts/material-symbols-subset.woff2?v=' . $ms_ver );
++	echo "<link rel=\"preload\" as=\"font\" type=\"font/woff2\" href=\"{$ms_url}\" crossorigin>\n";
++	echo "<style id=\"calca-ms-icons\">@font-face{font-family:'Material Symbols Outlined';font-style:normal;font-weight:100 700;font-display:block;src:url('{$ms_url}') format('woff2')}.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}</style>\n";
+ }, 1 );
+ 
+ /* ============================================================

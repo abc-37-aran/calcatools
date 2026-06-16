@@ -1,0 +1,56 @@
+--- /home/_backup/topical-map.php.pre-session36	2026-06-16 16:47:31.528883918 +0000
++++ /home/site/themes/toolexpert/includes/topical-map.php	2026-06-16 16:47:01.286919645 +0000
+@@ -2038,7 +2038,7 @@
+ 		"exponent-calculator" => [
+ 			"title" => "Exponent Calculator",
+ 			"category" => "math-calculators",
+-			"icon" => "function_pi",
++			"icon" => "functions",
+ 			"primary_keyword" => "exponent calculator",
+ 			"search_intent" => "Informational",
+ 			"priority" => "Medium",
+@@ -2308,7 +2308,7 @@
+ 		"log-calculator" => [
+ 			"title" => "Log Calculator",
+ 			"category" => "math-calculators",
+-			"icon" => "function_pi",
++			"icon" => "functions",
+ 			"primary_keyword" => "log calculator",
+ 			"search_intent" => "Informational",
+ 			"priority" => "Medium",
+@@ -2659,7 +2659,7 @@
+ 		"quadratic-formula-calculator" => [
+ 			"title" => "Quadratic Formula Calculator",
+ 			"category" => "math-calculators",
+-			"icon" => "function_pi",
++			"icon" => "functions",
+ 			"primary_keyword" => "quadratic formula calculator",
+ 			"search_intent" => "Informational",
+ 			"priority" => "High",
+@@ -2808,7 +2808,7 @@
+ 		"root-calculator" => [
+ 			"title" => "Root Calculator",
+ 			"category" => "math-calculators",
+-			"icon" => "function_pi",
++			"icon" => "functions",
+ 			"primary_keyword" => "root calculator",
+ 			"search_intent" => "Informational",
+ 			"priority" => "High",
+@@ -2959,7 +2959,7 @@
+ 		"scientific-notation-calculator" => [
+ 			"title" => "Scientific Notation Calculator",
+ 			"category" => "math-calculators",
+-			"icon" => "function_pi",
++			"icon" => "functions",
+ 			"primary_keyword" => "scientific notation calculator",
+ 			"search_intent" => "Informational",
+ 			"priority" => "Medium",
+@@ -5586,7 +5586,7 @@
+ 		"antilog-calculator" => [
+ 			"title" => "Antilog Calculator",
+ 			"category" => "math-calculators",
+-			"icon" => "function_pi",
++			"icon" => "functions",
+ 			"primary_keyword" => "antilog calculator",
+ 			"search_intent" => "Informational",
+ 			"priority" => "Low",

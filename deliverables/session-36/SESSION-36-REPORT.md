@@ -8,12 +8,14 @@
 
 | Page type | Metric | Before | After |
 |---|---|---|---|
-| **Tool page** | Performance (mobile) | **57** | **88–89** |
-| Tool page | Performance (desktop) | 85 | **99** |
-| Tool page | LCP (mobile) | 8.3 s | **2.9 s** |
-| Tool page | Total Blocking Time (mobile) | 720 ms | **20 ms** |
+| **Tool page** | Performance (mobile) | **57** | **~88 (range 79–91)** |
+| Tool page | Performance (desktop) | 85 | **91–99** |
+| Tool page | LCP (mobile) | 8.3 s | **2.9–4.2 s** |
+| Tool page | Total Blocking Time (mobile) | 720 ms | **10–30 ms (stable)** |
 | **Homepage** | Performance (mobile / desktop) | 57 / 85 | **90 / 99** |
 | **Category page** | Performance (mobile) | ~57 | **91** |
+
+> Mobile Performance now swings 79–91 run-to-run (median ~88–90). TBT, CLS, SEO, Best Practices are stable every run; the swing is **FCP/LCP lab variance from cold-CDN document fetch timing** (server compute is ~10 ms) — i.e. host-side TTFB/edge warmth, not the code. A StackCP purge/warm parks it at the top of the range.
 | All page types | **Lighthouse SEO** | 100 | **100** |
 | All page types | **Best Practices** | 100 | **100** |
 | All page types | Accessibility | 91–96 | 91–96 |
